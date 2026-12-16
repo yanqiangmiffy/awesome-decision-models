@@ -25,6 +25,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 ## 按目标快速导航
 
 - **搭建低延迟 Agent 护栏、意图路由或自动化打分？** 直达 [类型化与 System One 决策模型](#2-类型化与-system-one-决策模型) 与 [运行时、SDK 与 Agent 集成](#6-运行时sdk-与-agent-集成)。
+- **追踪最新 Jev 与 System One 学术论文（2026 年 9–12 月）？** 直达 [Jev 与 System One 类型化决策模型论文](#jev-与-system-one-类型化决策模型论文-2026)。
 - **研究 LLM 规划、博弈论、概率校准或多智能体理性？** 直达 [大模型决策、规划与策略推理](#3-大模型决策规划与策略推理)。
 - **聚焦 RL、Decision Transformer、扩散规划、世界模型或自动驾驶/具身控制？** 直达 [序贯决策、强化学习与世界模型](#4-序贯决策强化学习与世界模型)。
 - **关注因果决策、多臂老虎机、组合优化或企业规则引擎？** 直达 [定量决策、因果推断与运筹优化](#5-定量决策因果推断与运筹优化)。
@@ -70,12 +71,16 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 |---|---|---|---|
 | **TypeSafe AI Jev** | `托管 API` | 开创 System One 范式与 `/v1/systemone` 协议（`Noul` / `Choice` / `Score`），专注低延迟非自回归概率决策。 | [typesafe.ai](https://typesafe.ai) |
 | **Kev** | `开源权重` `Apache-2.0` | 基于 Qwen 基座构建的开源决策模型家族，自带兼容 `/v1/systemone` 的本地推理服务端，支持私有部署与微调。 | [jaredpalmer/kev](https://github.com/jaredpalmer/kev) |
+| **GLiDE** | `开源权重` `论文` | 0.4B–27B Qwen 混合架构决策模型，移除全注意力层因果掩码实现上下文-问题-选项双向交互，并由推理教师模型蒸馏训练。 | [arXiv:2611.26509](https://arxiv.org/abs/2611.26509) |
+| **LEV** | `开源权重` `论文` | 循环决策模型（"快慢结合思考"），在不生成文本的前提下按问题难度动态循环 Transformer 层数。 | [arXiv:2610.20951](https://arxiv.org/abs/2610.20951) |
+| **SII-Decision (InnerJev)** | `开源权重` `论文` | 4B / 27B 中英双语决策模型，采用 Reasoning-to-Readout 自蒸馏训练，随 JEVal 基准一同发布。 | [arXiv:2610.03935](https://arxiv.org/abs/2610.03935) |
+| **Nullspan** | `开源权重` `论文` | 双引擎编码器框架，零输出 Token 完成单次前向抽取、校准拒答及树隔离 8K 类型化决策。 | [arXiv:2612.12539](https://arxiv.org/abs/2612.12539) |
 | **Cloudflare Clef / Clef-flash** | `开源权重` `Workers AI` | 基于 27B 架构的多模态决策模型，支持文本、JSON、图像与视频输入，兼容 Jev API 协议。 | [Cloudflare](https://www.cloudflare.com) |
 | **OpenAI Decisions API** | `托管 API` | 原生 `/openai/v1/decisions` 接口，面向条件校验、Agent 动作路由及文本/图像量表评分，返回结构化概率。 | [OpenAI](https://openai.com) |
 | **Gemini Decisions (1 & 2)** | `托管 API` | Google 多模态决策接口，支持文本、PDF、音频、图像与视频输入，在毫秒级返回置信度分数与离散选择。 | [Google AI](https://blog.google) |
 | **decisionmodels.io** | `托管 API` `本地运行` | 兼容 `/v1/systemone` 的托管与路由平台（含 EU 及 P2P 节点），并提供本地开源执行工具 `dm-local`。 | [decisionmodels.io](https://decisionmodels.io) |
 
-*(社区持续追踪的新兴开源决策权重还包括 **Lev**、**NanoJev**、**Laya**、**OpenDecider**、**GLiDE**、**REAX** 以及 Nvidia **Nemotron Decision** 系列。)*
+*(社区持续追踪的新兴开源决策权重还包括 **NanoJev**、**Laya**、**OpenDecider**、**AnyJev**、**REAX** 以及 Nvidia **Nemotron Decision** 系列。)*
 
 ### System One 与 Jev 专题目录
 - [AnotiaWang/awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models) `精选` — 类型化 / System One 决策模型核心目录，涵盖托管 API、开源模型、运行时、SDK、护栏、基准与论文。
@@ -229,7 +234,10 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 
 ### 概率校准与类型化决策基准
 - [ProbabilityBench](https://arxiv.org/abs/2610.17016) `基准` `论文` — *Model Evaluation and Calibration with Exact Ground-Truth Uncertainty*（Dai 等，2026）；基于精确样本级贝叶斯真值概率与 KL 散度评估模型不确定性校准能力。
-- **JevBench / Decision Indexes** `榜单` — 评估 System One 决策模型准确率、输出合法性、概率校准与延迟的生态榜单（详见 [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models)、[OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery) 与 [decisionmodels.io](https://decisionmodels.io)）。
+- [JEVal](https://arxiv.org/abs/2610.03935) `基准` `双语` — 包含 11,257 条中英双语样本、覆盖 36 个数据集与 10 大应用领域，系统评测通用决策模型的局部可靠性、概率校准与长程工作流组合能力。
+- [JevAdvBench](https://arxiv.org/abs/2609.31142) `基准` `鲁棒性` — 专门面向 Jev 风格类型化决策模型的对抗鲁棒性评测基准。
+- [Decision Models 能力评测](https://arxiv.org/abs/2611.32368) `基准` `双语` — 覆盖 9 大业务任务套件（路由、分流、工具选择等）的 1,000 条中英双语评测集，衡量准确率、输出合法率与延迟。
+- **JevBench / JevBench-Open 与 Decision Indexes** `榜单` — 评估 System One 决策模型准确率、输出合法性、概率校准与延迟的生态榜单（被 [LEV](https://arxiv.org/abs/2610.20951)、[Releasing the Inner Jev](https://arxiv.org/abs/2610.17205) 采用，并由 [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models)、[OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery) 与 [decisionmodels.io](https://decisionmodels.io) 持续索引）。
 
 ### 博弈、策略与规划评测基准
 - [GTBench](https://arxiv.org/abs/2402.12348) `基准` `论文` — 跨完全/不完全信息、确定性/随机性博弈环境，系统揭示大模型策略推理短板。
@@ -243,7 +251,47 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 
 ## 9. 精选里程碑论文
 
-- **2026** — *ProbabilityBench: Model Evaluation and Calibration with Exact Ground-Truth Uncertainty* — Dai et al. [`论文`](https://arxiv.org/abs/2610.17016) — 引入精确样本级不确定性真值，为概率决策校准提供严格评测标准。
+### Jev 与 System One 类型化决策模型论文 (2026)
+
+自 TypeSafe AI 于 2026 年 9 月发布 **Jev** 以来，学术界围绕 System One / 类型化决策模型（Typed Decision Models, TDMs）在模型架构、概率校准审计、裁判/护栏替代与智能体控制方向迅速产出一批前沿论文：
+
+#### 模型架构、训练方法与开源复现
+- **2026.12** — *Nullspan: Single-Pass Grounded Extraction, Calibrated Abstention, and Tree-Isolated 8K Typed Decisions with Zero Output Tokens* [`论文`](https://arxiv.org/abs/2612.12539) — 开源双引擎编码器框架，无需自回归 JSON 生成即可单次前向完成有据抽取、校准拒答与树隔离 8K 类型化决策。
+- **2026.12** — *Beyond Decodability: Visual-JEV for Auditing Frozen Multimodal Decisions* [`论文`](https://arxiv.org/abs/2612.03252) — 将 JEV 范式拓展至多模态视觉-语言模型，借助候选打分头与空间干预在不解码文本的情况下审计冻结 VLM 的决策机制。
+- **2026.11** — *GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers* — Sahibzada Allahyar et al. [`论文`](https://arxiv.org/abs/2611.26509) — 提出 0.4B–27B 决策模型家族，移除全注意力层因果掩码以实现上下文-问题-选项双向交互，并通过推理教师模型软目标蒸馏兼顾速度与推理质量。
+- **2026.11** — *Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models* [`论文`](https://arxiv.org/abs/2611.15592) — 对类型化决策模型的输出头与架构设计做受控消融研究，证明强基座配合轻量读出头即可取得优异决策表现。
+- **2026.11** — *Extending Reasoning in Typed Decision Models via Looping* [`论文`](https://arxiv.org/abs/2611.07736) — 在类型化决策模型内部引入轻量隐空间循环，不生成任何文本即可针对难题动态扩展测试时算力。
+- **2026.10** — *LEV: Thinking Fast and Deep with Looped Decision Models* — Dingjie Song et al. [`论文`](https://arxiv.org/abs/2610.20951) — 通过循环 Transformer 层并联合训练各步候选评估，配合阈值早停器在 JevBench 上按需权衡深度与延迟。
+- **2026.10** — *Releasing the Inner Jev: A Simple Recipe for Open Decision Models* — Jonathan Geuter [`论文`](https://arxiv.org/abs/2610.17205) — 展示开源指令微调 LLM 如何通过简洁的字母 Token 读出与轻量训练配方达到 Jev 级表现（基于 JevBench-Open 评测）。
+- **2026.10** — *LLM-as-Jev: LLMs Are Already Jev-Style Decision Models — When and How to Fine-Tune Them* — Yinheng Li et al. [`论文`](https://arxiv.org/abs/2610.02076) — 系统研究通用 LLM 开箱即用的 Jev 风格决策能力，并总结何时及如何进行微调。
+- **2026.10** — *AnyJev Technical Report* — Jiamu Zhang et al. (Nokia / 腾讯混元 / 港理工) [`论文`](https://arxiv.org/abs/2610.00831) — 通过单次 Prefill 从预训练指令模型读取类型化决策，并用循环轮换与标签先验消除修正选项位置偏差，全程免梯度更新。
+
+#### 评测基准、概率校准与可信度审计
+- **2026.12** — *When Can You Trust a Jev Probability? Typed Decision Models as Measurements* [`论文`](https://arxiv.org/abs/2612.07552) — 从「将概率视为形式化测量」视角剖析 SFT/RL 目标、过度自信、温度缩放与 Brier-score 奖励对 Jev 概率校准的影响。
+- **2026.11** — *Decision Models: An Introduction and Capability Evaluation* — Rongtao Zhang & Mingjing Qi [`论文`](https://arxiv.org/abs/2611.32368) — 在 9 大业务任务套件的 1,000 条中英双语样本上评测 11 种决策模型配置的准确率、输出合法率与请求延迟。
+- **2026.11** — *Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models* [`论文`](https://arxiv.org/abs/2611.12521) — 在输入扰动下审计 Jev 风格模型的统计校准度、对数几率忠实性与事后可解释性。
+- **2026.11** — *Beyond Ranking: Are Decision Models Calibrated Relevance Scorers?* [`论文`](https://arxiv.org/abs/2611.11480) — 检验 Jev 与开源决策模型作为信息检索逐点相关性打分器相对人类标注者的概率校准表现。
+- **2026.10** — *ProbabilityBench: Model Evaluation and Calibration with Exact Ground-Truth Uncertainty* — Dai et al. [`论文`](https://arxiv.org/abs/2610.17016) — 引入精确样本级不确定性真值，以 KL 散度严格评测概率决策校准能力。
+- **2026.10** — *General Decision Models: Benchmarking and Insights Beyond Jev* — Feiyu Duan et al. (复旦 / 上海创智学院) [`论文`](https://arxiv.org/abs/2610.03935) — 提出含 11,257 条双语样本的 **JEVal** 基准，剖析概率虚高与多步误差累积瓶颈，并推出自蒸馏开源模型 `SII-Decision-4B/27B`（*InnerJev*）。
+- **2026.09** — *Evaluating and Benchmarking the System One Model Jev* — Tobias Deußer [`论文`](https://arxiv.org/abs/2609.37647) — 针对 TypeSafe AI System One 模型 Jev 的早期系统化基准评测。
+- **2026.09** — *Typed Decision Models: An Early Evidence Audit and Evaluation Checklist* — Lijuan Tang et al. [`论文`](https://arxiv.org/abs/2609.32160) — 对 Jev 发布后首批类型化决策模型文献进行证据审计并提出评测核查清单。
+- **2026.09** — *JevAdvBench*（Jev 风格决策模型对抗鲁棒性基准）[`论文`](https://arxiv.org/abs/2609.31142) — 系统评测 Jev 风格类型化决策模型在对抗扰动下的鲁棒性。
+
+#### LLM-as-a-Judge 替代、安全护栏与级联路由
+- **2026.12** — *Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts* [`论文`](https://arxiv.org/abs/2612.24715) — 提出本地编码器初筛 + 低置信度路由至 JEV 的两级安全级联架构，优化越狱检测的延迟与成本。
+- **2026.11** — *Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal* — Olivia Cognetti & Bhaskar Krishnamachari [`论文`](https://arxiv.org/abs/2611.08845) — 实证研究 Jev 用于概率输入过滤、选择性输出复核以及过度拒答权衡。
+- **2026.11** — *To Jev or Not to Jev: When Can System-1 Decision Models Replace LLM Judges?* — Shreyas Subramanian [`论文`](https://arxiv.org/abs/2611.00505) — 在 JudgeBench 与 RewardBench 上量化 System-1 决策模型低成本替代生成式 LLM 裁判的适用边界。
+- **2026.09** — *JEV as a Judge for Agent Trace Security: An Empirical Comparison with Generative LLM Judges* — Zhiqiang Wang & Yichao Gao [`论文`](https://arxiv.org/abs/2609.34862) — 对比 JEV 与生成式 LLM 裁判在 Agent 执行轨迹事后安全分类任务中的表现。
+- **2026.09** — *JEV-as-a-Judge: Accept When Confident, Escalate When Unsure* — Yubo Li et al. [`论文`](https://arxiv.org/abs/2609.26550) — 提出基于置信度路由的决策裁判：高置信直接采纳，不确定样本自动升级交由推理大模型复判。
+
+#### 智能体控制、记忆系统与具身导航
+- **2026.11** — *Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness* [`论文`](https://arxiv.org/abs/2611.22432) — 将低延迟 Jev 动作选择与异步 System-2 LLM 结合，构建低成本递归自改进 Agent 调度框架。
+- **2026.11** — *System 1 Agents: A Method for Local, Reliable and Fast Agentic AI* [`论文`](https://arxiv.org/abs/2611.21053) — 将工具 Schema 与请求编译为多选决策查询，由单次前向决策模型驱动免文本生成的本地智能体。
+- **2026.11** — *AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification* [`论文`](https://arxiv.org/abs/2611.19912) — 将目标导向规划与 Jev 事件触发校验结合，用于稳健的机器人目标搜索与导航。
+- **2026.09** — *REFLEX with Jev for Efficient Selective Control in LLM Agents* — Tiantong Wu et al. [`论文`](https://arxiv.org/abs/2609.26532) — 将 Jev 作为快速类型化决策层，在需要时按需回退至慢思考推理以实现高效智能体选择性控制。
+- **2026.09** — *Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents* — Dongming Jiang et al. [`论文`](https://arxiv.org/abs/2609.23986) — 提出由 System-One 决策路由驱动的 Agent 记忆控制器，大幅降低记忆读写开销。
+
+### 跨范式基础里程碑论文
 - **2024** — *A Survey on Large Language Model-Based Game Agents* — Hu et al. (ACM CSUR) [`论文`](https://arxiv.org/abs/2404.02039) [`列表`](https://github.com/git-disl/awesome-LLM-game-agent-papers) — 全面总结 LLM 智能体在协作、对抗与策略博弈中的架构与挑战。
 - **2024** — *GTBench: Uncovering the Strategic Reasoning Limitations of LLMs via Game-Theoretic Evaluations* — Duan et al. [`论文`](https://arxiv.org/abs/2402.12348) — 系统评估大模型在博弈论环境下的理性与策略推理边界。
 - **2023** — *Decision-Focused Learning: Foundations, State of the Art, Benchmark and Future Opportunities* — Mandi et al. (JAIR) [`论文`](https://arxiv.org/abs/2307.13565) [`列表`](https://github.com/FinJun/Awesome-DFL-papers) — 统一预测建模与下游带约束优化的决策专注学习权威综述。

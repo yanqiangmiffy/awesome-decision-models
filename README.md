@@ -25,6 +25,7 @@ Most repositories track only one slice of "decision models." This repository uni
 ## Quick Start by Goal
 
 - **Building low-latency agent guardrails, routers, or rubric evaluators?** Start with [Typed / System One Decision Models](#2-typed--system-one-decision-models) and [Runtimes & Integrations](#6-runtimes-sdks--agent-integrations).
+- **Tracking the latest Jev & System One research papers (Sep–Dec 2026)?** Jump straight to [Jev & System One Papers](#jev--system-one-typed-decision-models-papers-2026).
 - **Researching LLM planning, game theory, calibration, or multi-agent rationality?** Jump to [LLM Decision-Making & Strategic Reasoning](#3-llm-decision-making-planning--strategic-reasoning).
 - **Working on RL, Decision Transformers, Diffusion Planning, World Models, or Embodied/AD control?** Jump to [Sequential Decision-Making & RL](#4-sequential-decision-making-rl--world-models).
 - **Applying causal inference, bandits, combinatorial optimization, or business rule engines?** Jump to [Quantitative, Causal & Optimization Decisions](#5-quantitative-causal--optimization-based-decisions).
@@ -70,12 +71,16 @@ Unlike autoregressive LLMs that generate free-form tokens one by one, **typed de
 |---|---|---|---|
 | **TypeSafe AI Jev** | `Hosted API` | Pioneered the System One paradigm and `/v1/systemone` API contract (`Noul`, `Choice`, `Score`) for non-autoregressive probabilistic decisions. | [typesafe.ai](https://typesafe.ai) |
 | **Kev** | `Open-Weight` `Apache-2.0` | Open-source family of decision models built on Qwen backbones with a drop-in local `/v1/systemone` server for self-hosting and fine-tuning. | [jaredpalmer/kev](https://github.com/jaredpalmer/kev) |
+| **GLiDE** | `Open-Weight` `Paper` | 0.4B–27B Qwen-hybrid decision models removing causal masking for bidirectional context-question-choice attention, distilled from reasoning teachers. | [arXiv:2611.26509](https://arxiv.org/abs/2611.26509) |
+| **LEV** | `Open-Weight` `Paper` | Looped decision model ("thinking fast and deep") that dynamically adjusts transformer loop depth per query without text generation. | [arXiv:2610.20951](https://arxiv.org/abs/2610.20951) |
+| **SII-Decision (InnerJev)** | `Open-Weight` `Paper` | 4B / 27B bilingual decision models trained via Reasoning-to-Readout Self-Distillation alongside the JEVal benchmark. | [arXiv:2610.03935](https://arxiv.org/abs/2610.03935) |
+| **Nullspan** | `Open-Weight` `Paper` | Dual-engine encoder architecture for single-pass grounded extraction, calibrated abstention, and tree-isolated 8K typed decisions with zero output tokens. | [arXiv:2612.12539](https://arxiv.org/abs/2612.12539) |
 | **Cloudflare Clef / Clef-flash** | `Open-Weight` `Workers AI` | Multimodal 27B-architecture decision models accepting text, JSON, images, and video; compatible with the Jev API standard. | [Cloudflare](https://www.cloudflare.com) |
 | **OpenAI Decisions API** | `Hosted API` | Native `/openai/v1/decisions` endpoint designed to check conditions, route agent actions, and score text/images against rubrics with structured probabilities. | [OpenAI](https://openai.com) |
 | **Gemini Decisions (1 & 2)** | `Hosted API` | Google's multimodal decision APIs evaluating text, PDFs, audio, images, and video to return confidence scores and categorical choices in milliseconds. | [Google AI](https://blog.google) |
 | **decisionmodels.io** | `Hosted API` `Local` | Jev-compatible `/v1/systemone` hosting/routing platform (including EU & P2P tiers) and `dm-local` for local open-weight execution. | [decisionmodels.io](https://decisionmodels.io) |
 
-*(Emerging open-weight variants tracked across community directories also include **Lev**, **NanoJev**, **Laya**, **OpenDecider**, **GLiDE**, **REAX**, and Nvidia's **Nemotron Decision** series.)*
+*(Additional emerging open-weight variants tracked across community directories include **NanoJev**, **Laya**, **OpenDecider**, **AnyJev**, **REAX**, and Nvidia's **Nemotron Decision** series.)*
 
 ### Dedicated System One & Jev Directories
 - [AnotiaWang/awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models) `Curated` — Flagship directory dedicated to typed / System One decision models, covering hosted APIs, open-weight models, runtimes, SDKs, guardrails, benchmarks, and papers.
@@ -229,7 +234,10 @@ Unlike autoregressive LLMs that generate free-form tokens one by one, **typed de
 
 ### Probability Calibration & Typed Decision Benchmarks
 - [ProbabilityBench](https://arxiv.org/abs/2610.17016) `Benchmark` `Paper` — *Model Evaluation and Calibration with Exact Ground-Truth Uncertainty* (Dai et al., 2026); evaluates true probability calibration via KL divergence against exact instance-level Bayes probabilities.
-- **JevBench / Decision Indexes** `Leaderboard` — Ecosystem benchmarks tracking accuracy, output validity, calibration, and latency of System One decision models (indexed via [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models), [OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery), and [decisionmodels.io](https://decisionmodels.io)).
+- [JEVal](https://arxiv.org/abs/2610.03935) `Benchmark` `Bilingual` — 11,257 English/Chinese instances across 36 datasets and 10 domains benchmarking local reliability, calibration, and multi-step composition of general decision models.
+- [JevAdvBench](https://arxiv.org/abs/2609.31142) `Benchmark` `Robustness` — Adversarial robustness benchmark specifically targeting Jev-style typed decision models.
+- [Decision Models Capability Evaluation](https://arxiv.org/abs/2611.32368) `Benchmark` `Bilingual` — 1,000 English/Chinese cases across 9 operational task suites (routing, triage, tool selection) measuring accuracy, output validity, and latency.
+- **JevBench / JevBench-Open & Decision Indexes** `Leaderboard` — Ecosystem benchmarks tracking accuracy, output validity, calibration, and latency of System One decision models (used in [LEV](https://arxiv.org/abs/2610.20951), [Releasing the Inner Jev](https://arxiv.org/abs/2610.17205), and indexed via [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models), [OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery), and [decisionmodels.io](https://decisionmodels.io)).
 
 ### Strategic, Game-Theoretic & Planning Benchmarks
 - [GTBench](https://arxiv.org/abs/2402.12348) `Benchmark` `Paper` — *Uncovering the Strategic Reasoning Limitations of LLMs via Game-Theoretic Evaluations* across complete/incomplete-information and deterministic/probabilistic games.
@@ -243,7 +251,47 @@ Unlike autoregressive LLMs that generate free-form tokens one by one, **typed de
 
 ## 9. Selected Landmark Papers
 
-- **2026** — *ProbabilityBench: Model Evaluation and Calibration with Exact Ground-Truth Uncertainty* — Dai et al. [`Paper`](https://arxiv.org/abs/2610.17016) — Introduces exact instance-level ground-truth uncertainty for rigorous probabilistic decision calibration.
+### Jev & System One Typed Decision Models Papers (2026)
+
+Following TypeSafe AI's release of **Jev** (September 2026), academic research on System One / Typed Decision Models (TDMs) expanded rapidly across architectures, calibration audits, judge/guardrail replacements, and agent control:
+
+#### Architectures, Training & Open-Weight Recipes
+- **2026.12** — *Nullspan: Single-Pass Grounded Extraction, Calibrated Abstention, and Tree-Isolated 8K Typed Decisions with Zero Output Tokens* [`Paper`](https://arxiv.org/abs/2612.12539) — Open-weights dual-engine encoder delivering grounded extraction, abstention, and 8K typed decisions without autoregressive JSON decoding.
+- **2026.12** — *Beyond Decodability: Visual-JEV for Auditing Frozen Multimodal Decisions* [`Paper`](https://arxiv.org/abs/2612.03252) — Extends JEV to vision-language models using candidate-scoring heads and spatial interventions to audit frozen VLMs without decoding text.
+- **2026.11** — *GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers* — Sahibzada Allahyar et al. [`Paper`](https://arxiv.org/abs/2611.26509) — 0.4B–27B decision models removing causal masks in full-attention layers for bidirectional context-question-choice interaction, distilled from reasoning teachers.
+- **2026.11** — *Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models* [`Paper`](https://arxiv.org/abs/2611.15592) — Controlled empirical study of readout heads and architecture choices, showing minimal heads atop strong backbones match complex TDMs.
+- **2026.11** — *Extending Reasoning in Typed Decision Models via Looping* [`Paper`](https://arxiv.org/abs/2611.07736) — Adds lightweight latent loops inside TDMs to scale test-time compute dynamically on hard queries with zero text generation.
+- **2026.10** — *LEV: Thinking Fast and Deep with Looped Decision Models* — Dingjie Song et al. [`Paper`](https://arxiv.org/abs/2610.20951) — Evaluates candidate options after each transformer loop with a learned early-exit stopper, trading compute depth for accuracy on JevBench.
+- **2026.10** — *Releasing the Inner Jev: A Simple Recipe for Open Decision Models* — Jonathan Geuter [`Paper`](https://arxiv.org/abs/2610.17205) — Demonstrates how open instruction-tuned LLMs match Jev-style performance via simple letter-token readout and lightweight recipes (evaluated on JevBench-Open).
+- **2026.10** — *LLM-as-Jev: LLMs Are Already Jev-Style Decision Models — When and How to Fine-Tune Them* — Yinheng Li et al. [`Paper`](https://arxiv.org/abs/2610.02076) — Studies out-of-the-box TDM capabilities of general-purpose LLMs and establishes when and how fine-tuning helps.
+- **2026.10** — *AnyJev Technical Report* — Jiamu Zhang et al. (Nokia / Tencent Hunyuan / PolyU) [`Paper`](https://arxiv.org/abs/2610.00831) — Extracts typed decisions from a single LLM prefill while correcting label-prior and option-position biases via cyclic rotations without gradient updates.
+
+#### Benchmarks, Probability Calibration & Trustworthiness Audits
+- **2026.12** — *When Can You Trust a Jev Probability? Typed Decision Models as Measurements* [`Paper`](https://arxiv.org/abs/2612.07552) — Analyzes how SFT vs. RL training, temperature scaling, and Brier-score rewards govern calibration when treating TDM probabilities as formal measurements.
+- **2026.11** — *Decision Models: An Introduction and Capability Evaluation* — Rongtao Zhang & Mingjing Qi [`Paper`](https://arxiv.org/abs/2611.32368) — Benchmarks 11 typed decision configurations on 1,000 English/Chinese operational tasks (routing, triage, tool selection) for accuracy, validity, and latency.
+- **2026.11** — *Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models* [`Paper`](https://arxiv.org/abs/2611.12521) — Audits statistical calibration, log-odds faithfulness, and post-hoc explainability of Jev-style models under input perturbations.
+- **2026.11** — *Beyond Ranking: Are Decision Models Calibrated Relevance Scorers?* [`Paper`](https://arxiv.org/abs/2611.11480) — Evaluates Jev and open-weight decision models as pointwise IR relevance scorers calibrated against human judgments.
+- **2026.10** — *ProbabilityBench: Model Evaluation and Calibration with Exact Ground-Truth Uncertainty* — Dai et al. [`Paper`](https://arxiv.org/abs/2610.17016) — Introduces exact instance-level ground-truth uncertainty for rigorous probabilistic calibration via KL divergence.
+- **2026.10** — *General Decision Models: Benchmarking and Insights Beyond Jev* — Feiyu Duan et al. (Fudan / SII) [`Paper`](https://arxiv.org/abs/2610.03935) — Introduces the 11,257-instance bilingual **JEVal** benchmark, analyzes overconfidence & workflow error compounding, and releases `SII-Decision-4B/27B` (*InnerJev*).
+- **2026.09** — *Evaluating and Benchmarking the System One Model Jev* — Tobias Deußer [`Paper`](https://arxiv.org/abs/2609.37647) — Early systematic benchmark evaluation of TypeSafe AI's System One model Jev.
+- **2026.09** — *Typed Decision Models: An Early Evidence Audit and Evaluation Checklist* — Lijuan Tang et al. [`Paper`](https://arxiv.org/abs/2609.32160) — Evidence audit and methodological evaluation checklist synthesizing early post-launch TDM studies.
+- **2026.09** — *JevAdvBench* (Adversarial Robustness of Jev-Style Decision Models) [`Paper`](https://arxiv.org/abs/2609.31142) — Evaluates adversarial robustness of Jev-style typed decision models.
+
+#### LLM-as-a-Judge, Safety Guardrails & Cascades
+- **2026.12** — *Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts* [`Paper`](https://arxiv.org/abs/2612.24715) — Two-stage safety cascade where a local encoder screens inputs and defers uncertain prompts to JEV for low-latency jailbreak detection.
+- **2026.11** — *Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal* — Olivia Cognetti & Bhaskar Krishnamachari [`Paper`](https://arxiv.org/abs/2611.08845) — Empirical evaluation of Jev for probabilistic input filtering, selective output review, and over-refusal mitigation.
+- **2026.11** — *To Jev or Not to Jev: When Can System-1 Decision Models Replace LLM Judges?* — Shreyas Subramanian [`Paper`](https://arxiv.org/abs/2611.00505) — Evaluates cost-accuracy boundaries of replacing generative LLM judges with System-1 models on JudgeBench and RewardBench.
+- **2026.09** — *JEV as a Judge for Agent Trace Security: An Empirical Comparison with Generative LLM Judges* — Zhiqiang Wang & Yichao Gao [`Paper`](https://arxiv.org/abs/2609.34862) — Compares JEV against generative LLM judges for retrospective agent-trace security auditing.
+- **2026.09** — *JEV-as-a-Judge: Accept When Confident, Escalate When Unsure* — Yubo Li et al. [`Paper`](https://arxiv.org/abs/2609.26550) — Confidence-routed decision-only judge accepting high-confidence verdicts and escalating uncertain instances to reasoning LLMs.
+
+#### Agent Control, Memory, Harnesses & Embodied Navigation
+- **2026.11** — *Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness* [`Paper`](https://arxiv.org/abs/2611.22432) — Combines low-latency Jev-style action selection with asynchronous System-2 LLMs for recursive self-improving agent harnesses.
+- **2026.11** — *System 1 Agents: A Method for Local, Reliable and Fast Agentic AI* [`Paper`](https://arxiv.org/abs/2611.21053) — Compiles tool schemas and requests into multiple-choice queries executed by a single-pass decision model for text-free local agents.
+- **2026.11** — *AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification* [`Paper`](https://arxiv.org/abs/2611.19912) — Pairs goal-directed planning with Jev-style event-triggered verification for robotic object search and navigation.
+- **2026.09** — *REFLEX with Jev for Efficient Selective Control in LLM Agents* — Tiantong Wu et al. [`Paper`](https://arxiv.org/abs/2609.26532) — Uses Jev as a fast typed decision layer with selective System-2 fallback in LLM agents.
+- **2026.09** — *Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents* — Dongming Jiang et al. [`Paper`](https://arxiv.org/abs/2609.23986) — Introduces a System-One/System-Two memory controller using Jev-style routing for efficient agent memory management.
+
+### Foundational & Cross-Paradigm Landmark Papers
 - **2024** — *A Survey on Large Language Model-Based Game Agents* — Hu et al. (ACM CSUR) [`Paper`](https://arxiv.org/abs/2404.02039) [`List`](https://github.com/git-disl/awesome-LLM-game-agent-papers) — Comprehensive taxonomy of LLM agents in strategic, cooperative, and competitive games.
 - **2024** — *GTBench: Uncovering the Strategic Reasoning Limitations of LLMs via Game-Theoretic Evaluations* — Duan et al. [`Paper`](https://arxiv.org/abs/2402.12348) — Systematic game-theoretic benchmark exposing where LLMs fail to act rationally.
 - **2023** — *Decision-Focused Learning: Foundations, State of the Art, Benchmark and Future Opportunities* — Mandi et al. (JAIR) [`Paper`](https://arxiv.org/abs/2307.13565) [`List`](https://github.com/FinJun/Awesome-DFL-papers) — Definitive survey unifying predictive modeling with constrained downstream optimization.
