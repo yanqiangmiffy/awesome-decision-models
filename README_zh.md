@@ -80,7 +80,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 | **Gemini Decisions (1 & 2)** | `托管 API` | Google 多模态决策接口，支持文本、PDF、音频、图像与视频输入，在毫秒级返回置信度分数与离散选择。 | [Google AI](https://blog.google) |
 | **decisionmodels.io** | `托管 API` `本地运行` | 兼容 `/v1/systemone` 的托管与路由平台（含 EU 及 P2P 节点），并提供本地开源执行工具 `dm-local`。 | [decisionmodels.io](https://decisionmodels.io) |
 
-*(社区持续追踪的新兴开源决策权重还包括 **NanoJev**、**Laya**、**OpenDecider**、**AnyJev**、**REAX** 以及 Nvidia **Nemotron Decision** 系列。)*
+*(社区持续追踪的新兴开源决策权重与训练套件还包括 **DecideAnything** ([Ritvik19/DecideAnything](https://github.com/Ritvik19/DecideAnything))、**NanoJev**、**Laya**、**OpenDecider**、**AnyJev**、**REAX** 以及 Nvidia **Nemotron Decision** 系列。)*
 
 ### System One 与 Jev 专题目录
 - [AnotiaWang/awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models) `精选` — 类型化 / System One 决策模型核心目录，涵盖托管 API、开源模型、运行时、SDK、护栏、基准与论文。
@@ -259,7 +259,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 - **2026.12** — *Nullspan: Single-Pass Grounded Extraction, Calibrated Abstention, and Tree-Isolated 8K Typed Decisions with Zero Output Tokens* [`论文`](https://arxiv.org/abs/2612.12539) — 开源双引擎编码器框架，无需自回归 JSON 生成即可单次前向完成有据抽取、校准拒答与树隔离 8K 类型化决策。
 - **2026.12** — *Beyond Decodability: Visual-JEV for Auditing Frozen Multimodal Decisions* [`论文`](https://arxiv.org/abs/2612.03252) — 将 JEV 范式拓展至多模态视觉-语言模型，借助候选打分头与空间干预在不解码文本的情况下审计冻结 VLM 的决策机制。
 - **2026.11** — *GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers* — Sahibzada Allahyar et al. [`论文`](https://arxiv.org/abs/2611.26509) — 提出 0.4B–27B 决策模型家族，移除全注意力层因果掩码以实现上下文-问题-选项双向交互，并通过推理教师模型软目标蒸馏兼顾速度与推理质量。
-- **2026.11** — *Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models* [`论文`](https://arxiv.org/abs/2611.15592) — 对类型化决策模型的输出头与架构设计做受控消融研究，证明强基座配合轻量读出头即可取得优异决策表现。
+- **2026.11** — *Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models* — Ritvik Rastogi & Elvis Saravia (DAIR.AI) [`论文`](https://arxiv.org/abs/2611.15592) [`代码`](https://github.com/Ritvik19/DecideAnything) [`HF`](https://huggingface.co/dair-ai) — 对类型化决策模型的输出头与架构设计做受控消融研究（开源项目 *DecideAnything*），证明强基座配合轻量读出头即可达到复杂 TDM 的决策表现。
 - **2026.11** — *Extending Reasoning in Typed Decision Models via Looping* [`论文`](https://arxiv.org/abs/2611.07736) — 在类型化决策模型内部引入轻量隐空间循环，不生成任何文本即可针对难题动态扩展测试时算力。
 - **2026.10** — *LEV: Thinking Fast and Deep with Looped Decision Models* — Dingjie Song et al. [`论文`](https://arxiv.org/abs/2610.20951) — 通过循环 Transformer 层并联合训练各步候选评估，配合阈值早停器在 JevBench 上按需权衡深度与延迟。
 - **2026.10** — *Releasing the Inner Jev: A Simple Recipe for Open Decision Models* — Jonathan Geuter [`论文`](https://arxiv.org/abs/2610.17205) — 展示开源指令微调 LLM 如何通过简洁的字母 Token 读出与轻量训练配方达到 Jev 级表现（基于 JevBench-Open 评测）。
@@ -277,7 +277,8 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 - **2026.09** — *Typed Decision Models: An Early Evidence Audit and Evaluation Checklist* — Lijuan Tang et al. [`论文`](https://arxiv.org/abs/2609.32160) — 对 Jev 发布后首批类型化决策模型文献进行证据审计并提出评测核查清单。
 - **2026.09** — *JevAdvBench*（Jev 风格决策模型对抗鲁棒性基准）[`论文`](https://arxiv.org/abs/2609.31142) — 系统评测 Jev 风格类型化决策模型在对抗扰动下的鲁棒性。
 
-#### LLM-as-a-Judge 替代、安全护栏与级联路由
+#### LLM-as-a-Judge 替代、安全护栏、检索排序与级联路由
+- **2026.12** — *J2List: Two-Level Listwise Scoring with JEV for Long-Document Reranking* — Minghan Li & Eric Gaussier (ECIR 2027) [`论文`](https://arxiv.org/abs/2612.29110) — 基于 JEV 的免训练两级列表式长文档重排框架（内层期望相关性证据抽取 + 外层跨文档比较），在 TREC DL19/DL23 上达到 0.759 / 0.481 nDCG@10，并将 DL19 请求量与输入 Token 分别降低 97.4% 与 57.3%。
 - **2026.12** — *Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts* [`论文`](https://arxiv.org/abs/2612.24715) — 提出本地编码器初筛 + 低置信度路由至 JEV 的两级安全级联架构，优化越狱检测的延迟与成本。
 - **2026.11** — *Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal* — Olivia Cognetti & Bhaskar Krishnamachari [`论文`](https://arxiv.org/abs/2611.08845) — 实证研究 Jev 用于概率输入过滤、选择性输出复核以及过度拒答权衡。
 - **2026.11** — *To Jev or Not to Jev: When Can System-1 Decision Models Replace LLM Judges?* — Shreyas Subramanian [`论文`](https://arxiv.org/abs/2611.00505) — 在 JudgeBench 与 RewardBench 上量化 System-1 决策模型低成本替代生成式 LLM 裁判的适用边界。
@@ -285,6 +286,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 - **2026.09** — *JEV-as-a-Judge: Accept When Confident, Escalate When Unsure* — Yubo Li et al. [`论文`](https://arxiv.org/abs/2609.26550) — 提出基于置信度路由的决策裁判：高置信直接采纳，不确定样本自动升级交由推理大模型复判。
 
 #### 智能体控制、记忆系统与具身导航
+- **2026.12** — *JevAgent: Bringing Decision Models into Agent Systems* — Tao Zhang et al. [`论文`](https://arxiv.org/abs/2612.26255) [`HF`](https://huggingface.co/papers/2612.26255) — 将视觉-语言模型的词表头替换为线性决策头，经监督适配与强化学习微调后单次前向选择下一步动作，在 BALROG 与 AndroidControl 等交互与移动端 GUI 基准上实现低延迟与高步级准确率。
 - **2026.11** — *Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness* [`论文`](https://arxiv.org/abs/2611.22432) — 将低延迟 Jev 动作选择与异步 System-2 LLM 结合，构建低成本递归自改进 Agent 调度框架。
 - **2026.11** — *System 1 Agents: A Method for Local, Reliable and Fast Agentic AI* [`论文`](https://arxiv.org/abs/2611.21053) — 将工具 Schema 与请求编译为多选决策查询，由单次前向决策模型驱动免文本生成的本地智能体。
 - **2026.11** — *AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification* [`论文`](https://arxiv.org/abs/2611.19912) — 将目标导向规划与 Jev 事件触发校验结合，用于稳健的机器人目标搜索与导航。
