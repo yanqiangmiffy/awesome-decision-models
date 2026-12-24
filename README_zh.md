@@ -75,6 +75,8 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 | **LEV** | `开源权重` `论文` | 循环决策模型（"快慢结合思考"），在不生成文本的前提下按问题难度动态循环 Transformer 层数。 | [arXiv:2610.20951](https://arxiv.org/abs/2610.20951) |
 | **SII-Decision (InnerJev)** | `开源权重` `论文` | 4B / 27B 中英双语决策模型，采用 Reasoning-to-Readout 自蒸馏训练，随 JEVal 基准一同发布。 | [arXiv:2610.03935](https://arxiv.org/abs/2610.03935) |
 | **Nullspan** | `开源权重` `论文` | 双引擎编码器框架，零输出 Token 完成单次前向抽取、校准拒答及树隔离 8K 类型化决策。 | [arXiv:2612.12539](https://arxiv.org/abs/2612.12539) |
+| **SenseNova-Decision (4B)** | `开源权重` `多模态` | 商汤开源的 4B 轻量多模态决策与定位模型，支持文本、图像与视频单步非自回归输出结构化分类、检测框与时间定位。 | [OpenSenseNova/SenseNova-Decision](https://github.com/OpenSenseNova/SenseNova-Decision) |
+| **vLLM-SR Mobius-1** | `开源权重` `在线体验` | vLLM Semantic Router 推出的开源基础决策模型系列，单次前向处理文本、图像与 PDF，面向 Mixture-of-Models 路由、槽位决策与校准评分。 | [vLLM-SR Playground](https://app.vllm-sr.ai/playground?tab=one) |
 | **Cloudflare Clef / Clef-flash** | `开源权重` `Workers AI` | 基于 27B 架构的多模态决策模型，支持文本、JSON、图像与视频输入，兼容 Jev API 协议。 | [Cloudflare](https://www.cloudflare.com) |
 | **OpenAI Decisions API** | `托管 API` | 原生 `/openai/v1/decisions` 接口，面向条件校验、Agent 动作路由及文本/图像量表评分，返回结构化概率。 | [OpenAI](https://openai.com) |
 | **Gemini Decisions (1 & 2)** | `托管 API` | Google 多模态决策接口，支持文本、PDF、音频、图像与视频输入，在毫秒级返回置信度分数与离散选择。 | [Google AI](https://blog.google) |
@@ -210,6 +212,8 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 ## 6. 运行时、SDK 与 Agent 集成
 
 - [jaredpalmer/kev](https://github.com/jaredpalmer/kev) `运行时` `开源权重` — 开源决策模型本地 `/v1/systemone` 兼容推理服务端与训练栈。
+- [jkrup/jeveryword](https://github.com/jkrup/jeveryword) `工具库` `信息抽取` — 基于 TypeSafe Jev 构建的 JS/Node.js 库与 Agent 技能，实现零幻觉逐字字段抽取、PII 敏感信息检测与带字符偏移及置信度的精确引用。
+- [vLLM-SR Playground](https://app.vllm-sr.ai/playground?tab=one) `路由器` `在线体验` — vLLM Semantic Router 交互式平台，支持在线体验 Mobius-1 等 System One 决策模型在多模型路由中的表现。
 - [decisionmodels.io](https://decisionmodels.io) `运行时` `API` — 统一 `/v1/systemone` 路由 API 与本地开源模型运行器 `dm-local`。
 - [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) `集成` — 汇集将类型化决策模型接入 LangChain、Pydantic AI、LiteLLM、Composio、Effect、BAML 与 browser-use 的 SDK 与中间件。
 - [system-one-models.com](https://system-one-models.com) `门户` — `awesome-system-one` 配套可检索目录，覆盖运行时、SDK 与托管服务。
@@ -224,6 +228,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 | **Agent 安全护栏与工具门控** | System One | 在执行敏感工具调用前，以影子模式或同步门控调用 `Noul` / `Choice` 检查提示注入与合规策略（见 [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models)、[awesome-jev](https://github.com/cobanov/awesome-jev)）。 |
 | **意图分发与模型路由** | System One + Bandits | 基于校准难度与置信度，实现毫秒级请求分类与大小模型动态路由。 |
 | **量表打分与轨迹评估** | System One / LLM | 用确定性校准 `Score` 原语替代冗长的 LLM-as-a-Judge 文本生成，大幅降本提速。 |
+| **精确文本抽取与 PII 检测** | System One | 基于词索引选择实现零幻觉逐字引用、字段抽取与 PII 识别，直接返回字符偏移与置信度（见 [jkrup/jeveryword](https://github.com/jkrup/jeveryword)、[Nullspan](https://arxiv.org/abs/2612.12539)）。 |
 | **金融交易与预测市场** | LLM + 定量决策 | 多智能体市场分析、定价预测与自动化执行（[LLMQuant/awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents)、[Awesome-Economic-World-Models](https://github.com/FreedomIntelligence/Awesome-Economic-World-Models)）。 |
 | **自动驾驶与机器人控制** | 序贯 RL / VLA | 端到端轨迹规划、安全 RL 与视觉-语言-动作控制（[awesome-end-to-end-autonomous-driving](https://github.com/opendilab/awesome-end-to-end-autonomous-driving)、[awesome-vision-language-action](https://github.com/ai4s-research/awesome-vision-language-action)）。 |
 | **供应链优化与合规规则** | OR / DFL / DMN | 运筹排程、因果增益投放与可审计企业决策表（[Awesome-DFL-papers](https://github.com/FinJun/Awesome-DFL-papers)、[Awesome-Decision-Automation-Platform](https://github.com/ishandutta2007/Awesome-Decision-Automation-Platform)）。 |
@@ -277,7 +282,8 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 - **2026.09** — *Typed Decision Models: An Early Evidence Audit and Evaluation Checklist* — Lijuan Tang et al. [`论文`](https://arxiv.org/abs/2609.32160) — 对 Jev 发布后首批类型化决策模型文献进行证据审计并提出评测核查清单。
 - **2026.09** — *JevAdvBench*（Jev 风格决策模型对抗鲁棒性基准）[`论文`](https://arxiv.org/abs/2609.31142) — 系统评测 Jev 风格类型化决策模型在对抗扰动下的鲁棒性。
 
-#### LLM-as-a-Judge 替代、安全护栏、检索排序与级联路由
+#### LLM-as-a-Judge 替代、安全护栏、检索推荐与级联路由
+- **2026.12** — *Large Decision Model and JEV as Recommender System: A Diagnostic Perspective* [`论文`](https://arxiv.org/abs/2612.36042) — 从诊断视角评估三款大决策模型在序列推荐、对话推荐与生成式推荐中的零样本表现，系统揭示其增益边界与失效原因。
 - **2026.12** — *J2List: Two-Level Listwise Scoring with JEV for Long-Document Reranking* — Minghan Li & Eric Gaussier (ECIR 2027) [`论文`](https://arxiv.org/abs/2612.29110) — 基于 JEV 的免训练两级列表式长文档重排框架（内层期望相关性证据抽取 + 外层跨文档比较），在 TREC DL19/DL23 上达到 0.759 / 0.481 nDCG@10，并将 DL19 请求量与输入 Token 分别降低 97.4% 与 57.3%。
 - **2026.12** — *Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts* [`论文`](https://arxiv.org/abs/2612.24715) — 提出本地编码器初筛 + 低置信度路由至 JEV 的两级安全级联架构，优化越狱检测的延迟与成本。
 - **2026.11** — *Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal* — Olivia Cognetti & Bhaskar Krishnamachari [`论文`](https://arxiv.org/abs/2611.08845) — 实证研究 Jev 用于概率输入过滤、选择性输出复核以及过度拒答权衡。
@@ -287,6 +293,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 
 #### 智能体控制、记忆系统与具身导航
 - **2026.12** — *JevAgent: Bringing Decision Models into Agent Systems* — Tao Zhang et al. [`论文`](https://arxiv.org/abs/2612.26255) [`HF`](https://huggingface.co/papers/2612.26255) — 将视觉-语言模型的词表头替换为线性决策头，经监督适配与强化学习微调后单次前向选择下一步动作，在 BALROG 与 AndroidControl 等交互与移动端 GUI 基准上实现低延迟与高步级准确率。
+- **2026.12** — *Action Decision Models for Computer Use* — Zixian Ma et al. [`论文`](https://arxiv.org/abs/2612.11711) — 让 Teacher 提前观察候选动作的未来轨迹并将前瞻决策能力蒸馏给仅看当前状态的 Student；仅需复用 Actor 隐藏层表征的 4M 参数决策头即可匹敌独立 4B 决策模型，且同一决策模型统一支持 Test-Time Scaling、DPO 与 Online RL。
 - **2026.11** — *Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness* [`论文`](https://arxiv.org/abs/2611.22432) — 将低延迟 Jev 动作选择与异步 System-2 LLM 结合，构建低成本递归自改进 Agent 调度框架。
 - **2026.11** — *System 1 Agents: A Method for Local, Reliable and Fast Agentic AI* [`论文`](https://arxiv.org/abs/2611.21053) — 将工具 Schema 与请求编译为多选决策查询，由单次前向决策模型驱动免文本生成的本地智能体。
 - **2026.11** — *AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification* [`论文`](https://arxiv.org/abs/2611.19912) — 将目标导向规划与 Jev 事件触发校验结合，用于稳健的机器人目标搜索与导航。
