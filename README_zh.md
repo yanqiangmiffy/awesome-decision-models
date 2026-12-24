@@ -212,6 +212,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 ## 6. 运行时、SDK 与 Agent 集成
 
 - [jaredpalmer/kev](https://github.com/jaredpalmer/kev) `运行时` `开源权重` — 开源决策模型本地 `/v1/systemone` 兼容推理服务端与训练栈。
+- [JevAgentHarness/JevAgentHarness](https://github.com/JevAgentHarness/JevAgentHarness) `调度框架` `基准` — 开源智能体调度框架、DecisionGym 环境与 `AgentDecision-0.8B/4B` 模型，支持基于置信度阈值的决策模型与 LLM 协同控制。
 - [jkrup/jeveryword](https://github.com/jkrup/jeveryword) `工具库` `信息抽取` — 基于 TypeSafe Jev 构建的 JS/Node.js 库与 Agent 技能，实现零幻觉逐字字段抽取、PII 敏感信息检测与带字符偏移及置信度的精确引用。
 - [vLLM-SR Playground](https://app.vllm-sr.ai/playground?tab=one) `路由器` `在线体验` — vLLM Semantic Router 交互式平台，支持在线体验 Mobius-1 等 System One 决策模型在多模型路由中的表现。
 - [decisionmodels.io](https://decisionmodels.io) `运行时` `API` — 统一 `/v1/systemone` 路由 API 与本地开源模型运行器 `dm-local`。
@@ -242,6 +243,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 - [JEVal](https://arxiv.org/abs/2610.03935) `基准` `双语` — 包含 11,257 条中英双语样本、覆盖 36 个数据集与 10 大应用领域，系统评测通用决策模型的局部可靠性、概率校准与长程工作流组合能力。
 - [JevAdvBench](https://arxiv.org/abs/2609.31142) `基准` `鲁棒性` — 专门面向 Jev 风格类型化决策模型的对抗鲁棒性评测基准。
 - [Decision Models 能力评测](https://arxiv.org/abs/2611.32368) `基准` `双语` — 覆盖 9 大业务任务套件（路由、分流、工具选择等）的 1,000 条中英双语评测集，衡量准确率、输出合法率与延迟。
+- [AgentDecisionBench & DecisionGym](https://arxiv.org/abs/2610.21412) `基准` `智能体` — 来自 [JevAgentHarness](https://github.com/JevAgentHarness/JevAgentHarness) 的端到端智能体决策基准与仿真环境，覆盖从单点决策到在线 Agent 控制的全链路评测。
 - **JevBench / JevBench-Open 与 Decision Indexes** `榜单` — 评估 System One 决策模型准确率、输出合法性、概率校准与延迟的生态榜单（被 [LEV](https://arxiv.org/abs/2610.20951)、[Releasing the Inner Jev](https://arxiv.org/abs/2610.17205) 采用，并由 [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models)、[OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery) 与 [decisionmodels.io](https://decisionmodels.io) 持续索引）。
 
 ### 博弈、策略与规划评测基准
@@ -297,6 +299,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 - **2026.11** — *Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness* [`论文`](https://arxiv.org/abs/2611.22432) — 将低延迟 Jev 动作选择与异步 System-2 LLM 结合，构建低成本递归自改进 Agent 调度框架。
 - **2026.11** — *System 1 Agents: A Method for Local, Reliable and Fast Agentic AI* [`论文`](https://arxiv.org/abs/2611.21053) — 将工具 Schema 与请求编译为多选决策查询，由单次前向决策模型驱动免文本生成的本地智能体。
 - **2026.11** — *AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification* [`论文`](https://arxiv.org/abs/2611.19912) — 将目标导向规划与 Jev 事件触发校验结合，用于稳健的机器人目标搜索与导航。
+- **2026.10** — *JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs* — Kunlun Zhu et al. (UIUC / Princeton / Google) [`论文`](https://arxiv.org/abs/2610.21412) [`代码`](https://github.com/JevAgentHarness/JevAgentHarness) — 提出 **AgentDecisionBench** 与 **DecisionGym**，构建基于轨迹拟合置信度阈值的决策模型/LLM 协同控制框架，并基于智能体真实错误状态训练开源模型（`AgentDecision-0.8B/4B`）。
 - **2026.09** — *REFLEX with Jev for Efficient Selective Control in LLM Agents* — Tiantong Wu et al. [`论文`](https://arxiv.org/abs/2609.26532) — 将 Jev 作为快速类型化决策层，在需要时按需回退至慢思考推理以实现高效智能体选择性控制。
 - **2026.09** — *Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents* — Dongming Jiang et al. [`论文`](https://arxiv.org/abs/2609.23986) — 提出由 System-One 决策路由驱动的 Agent 记忆控制器，大幅降低记忆读写开销。
 

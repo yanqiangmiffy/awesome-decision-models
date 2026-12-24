@@ -212,6 +212,7 @@ Unlike autoregressive LLMs that generate free-form tokens one by one, **typed de
 ## 6. Runtimes, SDKs & Agent Integrations
 
 - [jaredpalmer/kev](https://github.com/jaredpalmer/kev) `Runtime` `Open-Weight` — Drop-in local `/v1/systemone` server and training/serving stack for open-weight decision models.
+- [JevAgentHarness/JevAgentHarness](https://github.com/JevAgentHarness/JevAgentHarness) `Harness` `Benchmark` — Open-source agent harness, DecisionGym environment, and `AgentDecision-0.8B/4B` models for confidence-routed shared control between decision models and LLMs.
 - [jkrup/jeveryword](https://github.com/jkrup/jeveryword) `Library` `Extraction` — JavaScript/Node.js library and agent skill built on TypeSafe's Jev for verbatim field extraction, PII detection, and exact quotes with character offsets and confidence probabilities.
 - [vLLM-SR Playground](https://app.vllm-sr.ai/playground?tab=one) `Router` `Playground` — Live studio for testing vLLM Semantic Router's Mobius-1 and System One decision models in Mixture-of-Models routing workflows.
 - [decisionmodels.io](https://decisionmodels.io) `Runtime` `API` — Unified `/v1/systemone` routing API and `dm-local` runner for self-hosted decision models.
@@ -242,6 +243,7 @@ Unlike autoregressive LLMs that generate free-form tokens one by one, **typed de
 - [JEVal](https://arxiv.org/abs/2610.03935) `Benchmark` `Bilingual` — 11,257 English/Chinese instances across 36 datasets and 10 domains benchmarking local reliability, calibration, and multi-step composition of general decision models.
 - [JevAdvBench](https://arxiv.org/abs/2609.31142) `Benchmark` `Robustness` — Adversarial robustness benchmark specifically targeting Jev-style typed decision models.
 - [Decision Models Capability Evaluation](https://arxiv.org/abs/2611.32368) `Benchmark` `Bilingual` — 1,000 English/Chinese cases across 9 operational task suites (routing, triage, tool selection) measuring accuracy, output validity, and latency.
+- [AgentDecisionBench & DecisionGym](https://arxiv.org/abs/2610.21412) `Benchmark` `Agent` — End-to-end benchmark and environment from [JevAgentHarness](https://github.com/JevAgentHarness/JevAgentHarness) evaluating decision models from isolated queries to live agent control.
 - **JevBench / JevBench-Open & Decision Indexes** `Leaderboard` — Ecosystem benchmarks tracking accuracy, output validity, calibration, and latency of System One decision models (used in [LEV](https://arxiv.org/abs/2610.20951), [Releasing the Inner Jev](https://arxiv.org/abs/2610.17205), and indexed via [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models), [OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery), and [decisionmodels.io](https://decisionmodels.io)).
 
 ### Strategic, Game-Theoretic & Planning Benchmarks
@@ -297,6 +299,7 @@ Following TypeSafe AI's release of **Jev** (September 2026), academic research o
 - **2026.11** — *Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness* [`Paper`](https://arxiv.org/abs/2611.22432) — Combines low-latency Jev-style action selection with asynchronous System-2 LLMs for recursive self-improving agent harnesses.
 - **2026.11** — *System 1 Agents: A Method for Local, Reliable and Fast Agentic AI* [`Paper`](https://arxiv.org/abs/2611.21053) — Compiles tool schemas and requests into multiple-choice queries executed by a single-pass decision model for text-free local agents.
 - **2026.11** — *AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification* [`Paper`](https://arxiv.org/abs/2611.19912) — Pairs goal-directed planning with Jev-style event-triggered verification for robotic object search and navigation.
+- **2026.10** — *JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs* — Kunlun Zhu et al. (UIUC / Princeton / Google) [`Paper`](https://arxiv.org/abs/2610.21412) [`Code`](https://github.com/JevAgentHarness/JevAgentHarness) — Introduces **AgentDecisionBench**, **DecisionGym**, a confidence-threshold delegation harness sharing control with LLMs, and error-state-trained open models (`AgentDecision-0.8B/4B`).
 - **2026.09** — *REFLEX with Jev for Efficient Selective Control in LLM Agents* — Tiantong Wu et al. [`Paper`](https://arxiv.org/abs/2609.26532) — Uses Jev as a fast typed decision layer with selective System-2 fallback in LLM agents.
 - **2026.09** — *Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents* — Dongming Jiang et al. [`Paper`](https://arxiv.org/abs/2609.23986) — Introduces a System-One/System-Two memory controller using Jev-style routing for efficient agent memory management.
 
