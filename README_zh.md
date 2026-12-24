@@ -244,6 +244,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 - [JevAdvBench](https://arxiv.org/abs/2609.31142) `基准` `鲁棒性` — 专门面向 Jev 风格类型化决策模型的对抗鲁棒性评测基准。
 - [Decision Models 能力评测](https://arxiv.org/abs/2611.32368) `基准` `双语` — 覆盖 9 大业务任务套件（路由、分流、工具选择等）的 1,000 条中英双语评测集，衡量准确率、输出合法率与延迟。
 - [AgentDecisionBench & DecisionGym](https://arxiv.org/abs/2610.21412) `基准` `智能体` — 来自 [JevAgentHarness](https://github.com/JevAgentHarness/JevAgentHarness) 的端到端智能体决策基准与仿真环境，覆盖从单点决策到在线 Agent 控制的全链路评测。
+- [SWE-Decision](https://huggingface.co/datasets/uchicagobooth/SWE-Decision) `数据集` `软目标` — 芝加哥大学布斯商学院（Giulio Frey & Kawin Ethayarajh）发布的 1,700 万+ 样本大规模决策数据集，提供概率分布软标签用于软交叉熵训练与校准，覆盖代码测试通过预测与多 LLM 路由两大软件工程决策任务。
 - **JevBench / JevBench-Open 与 Decision Indexes** `榜单` — 评估 System One 决策模型准确率、输出合法性、概率校准与延迟的生态榜单（被 [LEV](https://arxiv.org/abs/2610.20951)、[Releasing the Inner Jev](https://arxiv.org/abs/2610.17205) 采用，并由 [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models)、[OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery) 与 [decisionmodels.io](https://decisionmodels.io) 持续索引）。
 
 ### 博弈、策略与规划评测基准
