@@ -80,6 +80,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 | **Nullspan** | `开源权重` `论文` | 双引擎编码器框架，零输出 Token 完成单次前向抽取、校准拒答及树隔离 8K 类型化决策。 | [arXiv:2612.12539](https://arxiv.org/abs/2612.12539) |
 | **SenseNova-Decision (4B)** | `开源权重` `多模态` | 商汤开源的 4B 轻量多模态决策与定位模型，支持文本、图像与视频单步非自回归输出结构化分类、检测框与时间定位。 | [OpenSenseNova/SenseNova-Decision](https://github.com/OpenSenseNova/SenseNova-Decision) |
 | **vLLM-SR Mobius-1** | `开源权重` `在线体验` | vLLM Semantic Router 推出的开源基础决策模型系列，单次前向处理文本、图像与 PDF，面向 Mixture-of-Models 路由、槽位决策与校准评分。 | [vLLM-SR Playground](https://app.vllm-sr.ai/playground?tab=one) |
+| **THX-03 Lite** | `开源权重` `多模态` | HAL-X AI 的 2B 决策模型，支持文本、图片与 PDF（`Choice`、`Score`、`Noul`、边界框），附本地 `/v1/systemone` 服务端；可按需标出答案所依据的句子，或说明文中没有依据。 | [HAL-X-AI/THX-03-Lite](https://huggingface.co/HAL-X-AI/THX-03-Lite) |
 | **RSI-Jev** | `开源权重` `RSI` | 由 Shanghua Gao 发起的递归自我改进（RSI）开源研究项目：由自主 AI 智能体提出假设、预注册预测并自动迭代训练多模态 System One 决策模型，支持按 Transformer 层深度动态调节推理算力。 | [Shanghua-Gao/RSI-Jev](https://github.com/Shanghua-Gao/RSI-Jev) |
 | **Cloudflare Clef / Clef-flash** | `开源权重` `Workers AI` | 基于 27B 架构的多模态决策模型，支持文本、JSON、图像与视频输入，兼容 Jev API 协议。 | [Cloudflare](https://www.cloudflare.com) |
 | **OpenAI Decisions API** | `托管 API` | 原生 `/openai/v1/decisions` 接口，面向条件校验、Agent 动作路由及文本/图像量表评分，返回结构化概率。 | [OpenAI](https://openai.com) |
